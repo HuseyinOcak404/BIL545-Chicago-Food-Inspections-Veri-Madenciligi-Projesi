@@ -107,5 +107,30 @@ Chicago'daki gıda işletmelerinin risk sınıfı, denetim türü, konumu ve ge�
 
 ---
 
+---
+
+# Katkı beyanı
+
+| Üye | Çalıştığı alt başlıklar ve işler | Sunumda anlattığı alt başlık |
+|---|---|---|
+| Hüseyin Ocak | Tüm çalışma (Bölüm 1.1–1.7: Veri künyesi, EDA, eksiklik/sızıntı analizleri, Weka kontrolü; Bölüm 2.1–2.5: Model karşılaştırma, Nested CV, McNemar testi; Bölüm 3.1–3.4: OLAP küpü, Simpson paradoksu, FP-Growth/Apriori ve Weka doğrulaması; Varsayım defteri ve raporlama) | Tüm bölümler (Bölüm 1, Bölüm 2 ve Bölüm 3) |
+
+---
+
+# Yapay zekâ beyanı
+
+Bu çalışmada kod iskeletlerinin hızlandırılması, hata ayıklama (debugging), görselleştirme biçimlendirmesi ve akademik metinlerin dil/akış kontrolü aşamalarında büyük dil modeli tabanlı yapay zekâ araçlarından (Google Gemini) yararlanılmıştır. Tüm veri ön işleme kararları, sızıntı kontrolleri, deney tasarımları ve elde edilen istatistiksel bulguların yorumlanması öğrenci tarafından doğrulanmış ve Weka 3.8.6 ortamında bağımsız olarak test edilmiştir.
+
+---
+
+# Kaynaklar
+
+Kaufman, S., Rosset, S., Perlich, C. ve Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data, 6(4), 1–21.
+Dietterich, T. G. (1998). Approximate statistical tests for comparing supervised classification learning algorithms. Neural Computation, 10(7), 1895–1923.
+Wu, T., Chen, Y. ve Han, J. (2010). Re-examination of interestingness measures in pattern mining: A unified framework. Data Mining and Knowledge Discovery, 21(3), 371–397.
+Veri Kaynağı: City of Chicago Open Data Portal — Food Inspections Dataset (https://data.cityofchicago.org/d/4ijn-s7e5).
+
+---
+---
 
 * **Ana Defter:** [`proje1/BIL545_Proje1.ipynb`](proje1/BIL545_Proje1.ipynb)
