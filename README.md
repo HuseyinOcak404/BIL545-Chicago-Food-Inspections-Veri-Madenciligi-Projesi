@@ -1,18 +1,85 @@
 # BIL545-Chicago-Food-Inspections-Veri-Madenciligi-Projesi
 Üsküdar Üniversitesi BIL545 Veri Madenciliğinde İleri Konular dersi kapsamında Chicago Gıda Denetimleri veri kümesi üzerinde veri sızıntısı kontrolü, zaman duyarlı sınıflandırma ve birliktelik analizi.
 
-**Konu 9.20:** Chicago Gıda Denetimleri (*City of Chicago Food Inspections*)
+---
 
-* **Öğrenci:** Hüseyin Ocak
-* **Öğrenci No:** 234309029
-* **Kurum:** Üsküdar Üniversitesi, Fen Bilimleri Enstitüsü — Bilgisayar Mühendisliği Yüksek Lisans Programı
-* **Ders Sorumlusu:** Dr. Selma Güzel
-* **Çalışma Kapsamı:** Tek Kişilik Çalışma (Temel Kapsam)
+# Chicago Gıda Denetimlerinde Başarısızlık Riskinin Öngörülmesi ve Örüntü Analizi
+## Proje Özeti
+Bu çalışmada *Chicago Department of Public Health (CDPH)* tarafından 2010–2026 yılları arasında gerçekleştirilen **319.105** gıda denetimi kaydı incelenmiştir. Fiili denetim içermeyen kayıtlar elendikten sonra kalan **273.907** denetim (`%77.57` Geçti, `%22.43` Kaldı) üzerinde sızıntısız ön işleme hatları, topluluk sınıflandırma modelleri, çok boyutlu veri küpü ve hedef odaklı birliktelik kuralları madenciliği uygulanmıştır.
+
+
+* **Kurum:** Üsküdar Üniversitesi, 
+> BIL545 · Veri Madenciliğinde İleri Konular · 2026–2027 Güz · Üsküdar Üniversitesi — Fen Bilimleri Enstitüsü — Bilgisayar Mühendisliği Yüksek Lisans Programı
+> Bu dosya grubun GitHub deposunun ana sayfasıdır.
+
+## Grup
+
+| Üye | Öğrenci no |
+|---|---|
+| Hüseyin Ocak | 234309029 |
+
+- **Grup adı:** Tek Kişilik Çalışma (Hüseyin Ocak)
+- **İletişim sorumlusu:** Hüseyin Ocak (huseyin.ocak@st.uskudar.edu.tr)
+- **Grup tipi:** 1–3 kişi (Temel kapsam)
+- **Konu 9.20:** Chicago Gıda Denetimleri (*City of Chicago Food Inspections*)
+- **Ders Sorumlusu:** Dr. Selma Güzel
 
 ---
 
-## Proje Özeti
-Bu çalışmada *Chicago Department of Public Health (CDPH)* tarafından 2010–2026 yılları arasında gerçekleştirilen **319.105** gıda denetimi kaydı incelenmiştir. Fiili denetim içermeyen kayıtlar elendikten sonra kalan **273.907** denetim (`%77.57` Geçti, `%22.43` Kaldı) üzerinde sızıntısız ön işleme hatları, topluluk sınıflandırma modelleri, çok boyutlu veri küpü ve hedef odaklı birliktelik kuralları madenciliği uygulanmıştır.
+# Soru
+
+Chicago'daki gıda işletmelerinin risk sınıfı, denetim türü, konumu ve geçmiş denetim performansı kullanılarak bir işletmenin hijyen denetiminden kalıp kalmayacağı denetim öncesinde öngörülebilir mi ve bu tahmin belediye denetim ekiplerinin önceliklendirme kararına nasıl destek olabilir?
+
+---
+
+# Veri
+
+| | |
+|---|---|
+| **Veri kümesi** | City of Chicago Food Inspections (Konu 9.20) |
+| **Kaynak** | https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5 |
+| **Lisans** | Kamu Malı / Açık Veri (City of Chicago Open Data Terms of Use) |
+| **Boyut** | 319.105 satır × 17 sütun (fiili denetim sonrası temizlenmiş: 273.907 satır × 15 sütun) |
+| **Hedef değişken** | `Target` (`Results` sütunundan türetildi: `Fail` = 1 [%22.43], `Pass` ve `Pass w/ Conditions` = 0 [%77.57]) |
+
+**Verinin indirilmesi:** Veri bu depoda yoktur. Defter çalıştırıldığında ilk kod hücresindeki resmi API bağlantısı (`https://data.cityofchicago.org/api/views/4ijn-s7e5/rows.csv?accessType=DOWNLOAD`) üzerinden otomatik olarak indirilir ve yerel önbelleğe (`chicago.parquet`) alınır.
+
+---
+
+# Depo yapısı
+.
+├── README.md
+├── proje1/
+│   └── BIL545_Proje1_HuseyinOcak.ipynb
+└── proje2/
+└── (Proje 2 döneminde eklenecektir)
+
+---
+
+# Çalıştırma
+
+1. Defteri Colab'da açın: [Proje 1 Colab Bağlantısı]
+2. Veriyi yukarıdaki adımlarla otomatik olarak yükleyin (ek dosya yüklemesi gerekmez).
+3. **Çalışma Zamanı → Tümünü çalıştır.** Kütüphane sürümleri defterin ilk hücresinde yazdırılır (`Python 3.13.18`, `pandas 2.2.3`, `numpy 2.4.6`, `scikit-learn 1.6.1`).
+4. Veri kümesi çalışma anında City of Chicago Açık Veri Portalı üzerinden otomatik çekilmektedir; ek bir yerel veri dosyası gerektirmez.
+
+---
+
+# Sonuç özeti
+
+### Proje 1 (vize)
+- **Baseline:** `DummyClassifier(strategy='prior')` — PR-AUC: `0.2101 ± 0.0001`, ROC-AUC: `0.5000 ± 0.0000` (5×2 Tekrarlı Katmanlı CV)
+- **En iyi model:** `HistGradientBoostingClassifier` — PR-AUC: `0.3608 ± 0.0093`, ROC-AUC: `0.6869 ± 0.0031`
+- **Sızıntı deneyi:** Ön işleme ve `TargetEncoder` adımlarının tüm veriye uygulandığı sızıntılı kurulumda PR-AUC `0.3439 ± 0.0280` çıkarken, tüm dönüşümlerin `Pipeline` içine hapsedildiği doğru kurulumda `0.3291 ± 0.0238` elde edilmiş; test katı bilgisinin sızmasının skoru yapay olarak şişirdiği gösterilmiştir.
+- **Önemli bulgular:**
+  - Denetim sonrası yazılan `Violations` metni çıkarılmış, işletme tarihçesi `License #` üzerinden `shift(1)` ile yalnızca geçmişe bakacak şekilde türetilmiştir.
+  - `Facility Type` eksik iken denetimden kalma oranının `%22.34`'ten `%52.96`'ya yükseldiği tespit edilmiş ve `add_indicator=True` ile modele kazandırılmıştır.
+  - HGB ve Random Forest modelleri arasındaki fark McNemar testi ile sınanmış ($\chi^2 = 0.3806, p = 0.5373$) ve istatistiksel olarak anlamlı fark bulunmadığı için hız avantajı nedeniyle HGB Proje 2'ye aktarılmıştır.
+
+### Proje 2 (final)
+- **Proje 1'den düzeltilenler:** (9. haftada eklenecektir)
+- **Bölüm bulguları:** (9. haftada eklenecektir)
+- **Sınırlılıklar:** (9. haftada eklenecektir)
 
 ## Temel Bulgular ve Metodoloji
 
@@ -40,7 +107,5 @@ Bu çalışmada *Chicago Department of Public Health (CDPH)* tarafından 2010–
 
 ---
 
-## Çalıştırma Ortamı ve Bağımlılıklar
-Defter Google Colab ortamında (**Python 3.13**, `pandas 2.2.3`, `scikit-learn 1.6.1`, `mlxtend`, `statsmodels`) geliştirilmiştir. Veri kümesi çalışma anında City of Chicago Açık Veri Portalı üzerinden otomatik çekilmektedir; ek bir yerel veri dosyası gerektirmez.
 
 * **Ana Defter:** [`proje1/BIL545_Proje1.ipynb`](proje1/BIL545_Proje1.ipynb)
