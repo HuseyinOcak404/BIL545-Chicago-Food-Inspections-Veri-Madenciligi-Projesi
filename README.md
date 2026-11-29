@@ -4,6 +4,7 @@
 **Konu 9.20:** Chicago Gıda Denetimleri (*City of Chicago Food Inspections*)
 
 * **Öğrenci:** Hüseyin Ocak
+* **Öğrenci No:** 234309029
 * **Kurum:** Üsküdar Üniversitesi, Fen Bilimleri Enstitüsü — Bilgisayar Mühendisliği Yüksek Lisans Programı
 * **Ders Sorumlusu:** Dr. Selma Güzel
 * **Çalışma Kapsamı:** Tek Kişilik Çalışma (Temel Kapsam)
